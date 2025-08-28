@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "LeetHint",
+  "version": "1.0",
+  "description": "Get AI-powered hints for LeetCode problems without spoiling the solution",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://api.groq.com/*",
+    "https://api-inference.huggingface.co/*",
+    "https://api.cohere.ai/*",
+    "https://api.together.xyz/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.perplexity.ai/*",
+    "https://api.mistral.ai/*",
+    "https://api.deepseek.com/*",
+    "https://api.fireworks.ai/*",
+    "https://api.replicate.com/*",
+    "https://api.endpoints.anyscale.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Get LeetCode Hint"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 450px;
+      max-height: 600px;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    
+    .btn:hover {
+      background: #45a049;
+    }
+    
+    .btn:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+    
+    .btn.secondary {
+      background: #6c757d;
+    }
+    
+    .btn.secondary:hover {
+      background: #5a6268;
+    }
+    
+    /* Hint display styles */
+    .hint-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px solid #4CAF50;
+      display: none;
+    }
+    
+    .hint-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .hint-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #4CAF50;
+      margin: 0;
+    }
+    
+    .close-hint-btn {
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    
+    .close-hint-btn:hover {
+      background: #c82333;
+    }
+    
+    .hint-content {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #4CAF50;
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.6;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .hint-timestamp {
+      font-size: 11px;
+      color: #666;
+      margin-top: 10px;
+      text-align: right;
+    }
+    
+    /* Settings styles */
+    .settings {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+    
+    .settings.collapsed {
+      display: none;
+    }
+    
+    .settings-toggle {
+      background: #17a2b8;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    
+    .settings-toggle:hover {
+      background: #138496;
+    }
+    
+    .provider-select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+    }
+    
+    .api-key-input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      box-sizing: border-box;
+    }
+    
+    .help-text {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    
+    .status {
+      padding: 10px;
+      border-radius: 3px;
+      margin-top: 10px;
+      text-align: center;
+    }
+    
+    .success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .loading {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+    
+    .free-option {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+      padding: 8px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    
+    .section-divider {
+      margin: 20px 0;
+      border-bottom: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3>🧠 LeetCode AI Hints</h3>
+  </div>
+  
+  <button id="getHint" class="btn">Get Hint</button>
+  
+  <!-- Hint Display Section -->
+  <div id="hintSection" class="hint-section">
+    <div class="hint-header">
+      <h4 class="hint-title">💡 AI Hint</h4>
+      <button id="closeHint" class="close-hint-btn">✕</button>
+    </div>
+    <div id="hintContent" class="hint-content"></div>
+    <div id="hintTimestamp" class="hint-timestamp"></div>
+  </div>
+  
+  <div class="section-divider"></div>
+  
+  <button id="settingsToggle" class="btn settings-toggle">⚙️ Settings</button>
+  
+  <div id="settings" class="settings collapsed">
+    <h4>AI Provider Settings</h4>
+    
+    <label for="llmProvider">Choose AI Provider:</label>
+    <select id="llmProvider" class="provider-select">
+      <option value="groq">Groq (Free - Recommended)</option>
+      <option value="huggingface">Hugging Face (Free)</option>
+      <option value="cohere">Cohere (Free Trial)</option>
+      <option value="together">Together AI (Free Credits)</option>
+      <option value="fireworks">Fireworks AI (Free Credits)</option>
+      <option value="anyscale">Anyscale (Free Trial)</option>
+      <option value="deepseek">DeepSeek (Free Trial)</option>
+      <option value="perplexity">Perplexity (Paid)</option>
+      <option value="mistral">Mistral AI (Paid)</option>
+      <option value="anthropic">Anthropic Claude (Paid)</option>
+      <option value="openai">OpenAI (Paid)</option>
+      <option value="replicate">Replicate (Pay-per-use)</option>
+    </select>
+    
+    <div id="apiKeySection">
+      <input type="password" id="apiKey" class="api-key-input" placeholder="Enter API Key">
+      <div id="helpText" class="help-text"></div>
+    </div>
+    
+    <button id="saveKey" class="btn">Save Settings</button>
+    
+    <div class="free-option">
+      💡 <strong>Recommended:</strong> Groq offers free, fast inference with Llama models. Sign up at groq.com for a free API key.
+    </div>
+  </div>
+  
+  <div id="status" class="status" style="display:none;"></div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
